@@ -1,4 +1,3 @@
-
 name: HACKFIE
 
 options:
@@ -8,22 +7,27 @@ options:
 
 packages:
   Supabase:
-    url: https://github.com/supabase/supabase-swift
+    url: https://github.com/supabase/supabase-swift.git
     from: 2.0.0
 
 targets:
   HACKFIE:
     type: application
     platform: iOS
+
     sources:
-      - HACKFIE
-    dependencies:
-      - package: Supabase
+      - path: HACKFIE
+
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.abelsegawa.hackfie
+        PRODUCT_NAME: HACKFIE
         INFOPLIST_KEY_CFBundleDisplayName: HACKFIE by ABEL
-        SWIFT_VERSION: 5.9
-        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
-        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+    dependencies:
+      - package: Supabase
+        product: Supabase
